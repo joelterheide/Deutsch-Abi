@@ -85,6 +85,23 @@ for (const [, path] of allText.matchAll(/href=\\"#\/([^"\\]*)\\"/g)) {
   if (!ok) fail(`kaputter interner Link: #/${path}`);
 }
 
+// Cache-Sperre: alle Verweise auf Skripte und Stile tragen dieselbe Version (node _dev/version.mjs).
+{
+  const { readFileSync, readdirSync } = await import('node:fs');
+  const base = new URL('../', import.meta.url);
+  const files = ['index.html', 'app.js', ...readdirSync(new URL('data/', base)).filter((f) => f.endsWith('.js')).map((f) => `data/${f}`), 'data/werke/index.js'];
+  const versions = new Set();
+  for (const f of files) {
+    const text = readFileSync(new URL(f, base), 'utf8');
+    for (const m of text.matchAll(/from '(\.{1,2}\/[^']+\.js[^']*)'|(?:src|href)="((?:app\.js|style\.css)[^"]*)"/g)) {
+      const ref = m[1] || m[2];
+      const v = ref.match(/\?v=(\w+)$/);
+      if (!v) fail(`${f}: Verweis ohne Version: ${ref}`); else versions.add(v[1]);
+    }
+  }
+  if (versions.size > 1) fail(`uneinheitliche Versionen: ${[...versions].join(', ')} – node _dev/version.mjs ausführen`);
+}
+
 if (errors.length) {
   console.error(`${errors.length} Fehler:\n` + errors.map((e) => ' - ' + e).join('\n'));
   process.exit(1);

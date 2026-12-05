@@ -1,11 +1,11 @@
-import { werke } from './data/werke/index.js';
-import { epochen } from './data/epochen.js';
-import { stilmittel, kategorien, verwandt } from './data/stilmittel.js';
-import { seiten } from './data/theorie.js';
-import { referate, referatGruppen } from './data/referate.js';
-import { motive } from './data/motive.js';
-import { hauptfiguren } from './data/hauptfiguren.js';
-import { quellen } from './data/quellen.js';
+import { werke } from './data/werke/index.js?v=202612051353';
+import { epochen } from './data/epochen.js?v=202612051353';
+import { stilmittel, kategorien, verwandt } from './data/stilmittel.js?v=202612051353';
+import { seiten } from './data/theorie.js?v=202612051353';
+import { referate, referatGruppen } from './data/referate.js?v=202612051353';
+import { motive } from './data/motive.js?v=202612051353';
+import { hauptfiguren } from './data/hauptfiguren.js?v=202612051353';
+import { quellen } from './data/quellen.js?v=202612051353';
 
 /* ---------- Helpers ---------- */
 const $ = (sel, root = document) => root.querySelector(sel);
