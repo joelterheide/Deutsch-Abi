@@ -1,6 +1,6 @@
 // Theorie- und Methodenseiten. Schlüssel = Route (#/erzaehltheorie usw.).
-import { abiformen } from './abiformen.js';
-import { figurenSeite } from './figurenanalyse.js';
+import { abiformen } from './abiformen.js?v=202612051353';
+import { figurenSeite } from './figurenanalyse.js?v=202612051353';
 
 const w = (id, text) => `<a href="#/werk/${id}">${text}</a>`;
 

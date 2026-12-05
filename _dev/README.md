@@ -21,6 +21,14 @@ GitHub Pages veröffentlicht den Ordner unverändert; Ordner mit `_` am Anfang
 Texte in den Datendateien dürfen einfaches HTML enthalten (`<strong>`, Links auf `#/…`).
 Inhalte aus dem Netz (Wikipedia-Abruf) werden immer escaped.
 
+## Nach jeder Änderung: Version setzen
+
+```sh
+node _dev/version.mjs
+```
+
+Das Skript hängt eine neue Versionsnummer (`?v=…`) an alle Verweise auf `app.js`, `style.css` und die Datenmodule. So laden Browser nach einem Update sofort die neuen Dateien, statt bis zu zehn Minuten alte und neue zu mischen (Folge wäre z. B. „Seite nicht gefunden“). Das Prüfskript meldet fehlende oder uneinheitliche Versionen.
+
 ## Prüfen
 
 ```sh

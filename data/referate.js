@@ -1,5 +1,5 @@
 // Referatsthemen AA 1 + 2 – Gruppen und Farben wie in der Liste.
-import { handouts } from './handouts.js';
+import { handouts } from './handouts.js?v=202612051353';
 
 const w = (id, text) => `<a href="#/werk/${id}">${text}</a>`;
 
