@@ -4,6 +4,7 @@ import { stilmittel, kategorien, verwandt } from './data/stilmittel.js';
 import { seiten } from './data/theorie.js';
 import { referate, referatGruppen } from './data/referate.js';
 import { motive } from './data/motive.js';
+import { hauptfiguren } from './data/hauptfiguren.js';
 import { quellen } from './data/quellen.js';
 
 /* ---------- Helpers ---------- */
@@ -121,6 +122,7 @@ function viewHome() {
     ['#/dramentheorie', 'Dramentheorie', 'Aristoteles, Freytag, offen/geschlossen, Brecht'],
     ['#/lyrik', 'Lyrik-Werkzeug', 'Metrum, Reim, Kadenz, Gedichtformen'],
     ['#/methode', 'Interpretieren im Abi', 'Aufbau, Operatoren, Zitieren, Formulierungen'],
+    ['#/figuren', 'Figuren analysieren', 'Äußere und innere Charakterisierung, Beziehungen'],
     ['#/abiformen', 'Weitere Abi-Formen', 'Erörterung, materialgestütztes Argumentieren und Informieren'],
     ['#/training', 'Abi-Training', 'Aufgaben mit Lösungsskizzen und Quiz'],
     ['#/motive', 'Motive & Vergleiche', 'Werke miteinander verknüpfen'],
@@ -193,10 +195,15 @@ function werkSection(w, tab) {
       return `<section><h2 style="margin-top:0">Inhalt</h2>${w.inhaltHinweis ? `<p class="notice">${w.inhaltHinweis}</p>` : ''}
 <div class="btnrow"><button class="btn btn--small" type="button" data-action="open-all">Alle aufklappen</button><button class="btn btn--small" type="button" data-action="close-all">Alle zuklappen</button></div>
 ${w.inhalt.map((s, i) => `<details class="block"${i === 0 ? ' open' : ''}><summary>${esc(s.titel)}</summary><div class="block__body prose">${s.text}</div></details>`).join('')}</section>`;
-    case 'figuren':
+    case 'figuren': {
+      const hf = hauptfiguren[w.id] || [];
+      const col = (titel, items) => `<div><h4>${titel}</h4><ul>${items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
       return `<section><h2 style="margin-top:0">Figuren</h2>
+<p class="small muted">Wie man vorgeht: <a href="#/figuren">Figuren analysieren</a> – äußere und innere Charakterisierung, Beziehungen, Aufbau.</p>
 ${w.konstellation ? `<h3>Figurenkonstellation</h3><div class="card">${w.konstellation}</div>` : ''}
-<h3>Charakterisierung</h3><div class="grid grid--2">${w.figuren.map((f) => `<article class="card figure-card"><h3>${esc(f.name)}</h3><p class="role">${esc(f.rolle)}</p><p>${f.text}</p></article>`).join('')}</div></section>`;
+${hf.length ? `<h3>Hauptfiguren: äußere und innere Charakterisierung</h3>${hf.map((f) => `<article class="card figure-analysis"><h3>${esc(f.name)}</h3><div class="figure-analysis__cols">${col('Äußere Merkmale', f.aussen)}${col('Innere Merkmale', f.innen)}${col('Beziehungen', f.beziehungen)}</div></article>`).join('')}` : ''}
+<h3>${hf.length ? 'Alle Figuren im Überblick' : 'Charakterisierung'}</h3><div class="grid grid--2">${w.figuren.map((f) => `<article class="card figure-card"><h3>${esc(f.name)}</h3><p class="role">${esc(f.rolle)}</p><p>${f.text}</p></article>`).join('')}</div></section>`;
+    }
     case 'interpretation':
       return `<section><h2 style="margin-top:0">Interpretation</h2>${w.interpretation.map((s) => `<h3>${esc(s.titel)}</h3><div class="prose">${s.text}</div>`).join('')}</section>`;
     case 'form':
@@ -535,6 +542,7 @@ function viewTraining() {
     <a class="card tile" href="#/quiz/stilmittel"><strong>Stilmittel-Quiz</strong><span>10 zufällige Beispiele erkennen</span></a>
     <a class="card tile" href="#/quiz/zitate"><strong>Zitate-Quiz</strong><span>Welches Werk? Quer durch alle Lektüren</span></a>
     <a class="card tile" href="#/methode"><strong>Interpretieren – so geht’s</strong><span>Aufbau, Operatoren, Zitieren</span></a>
+    <a class="card tile" href="#/figuren"><strong>Figuren analysieren</strong><span>Charakterisierung und Konstellation – mit Übungen</span></a>
     <a class="card tile" href="#/abiformen"><strong>Weitere Abi-Formen</strong><span>Erörtern, Argumentieren, Informieren – mit Übungen</span></a>
     <a class="card tile" href="#/motive"><strong>Motive & Vergleiche</strong><span>Für Zusatzaufträge mit Vergleich</span></a>
   </div>
@@ -616,6 +624,7 @@ function buildIndex() {
     add('Werk', `${w.titel} (${w.autor})`, `#/werk/${w.id}`, `${w.einSatz} ${w.kernpunkte.join(' ')} ${w.hintergrund}`);
     w.inhalt.forEach((s) => add(`Inhalt · ${w.kurztitel}`, s.titel, `#/werk/${w.id}/inhalt`, s.text));
     w.figuren.forEach((f) => add(`Figur · ${w.kurztitel}`, f.name, `#/werk/${w.id}/figuren`, `${f.rolle} ${f.text}`));
+    (hauptfiguren[w.id] || []).forEach((f) => add(`Figurenanalyse · ${w.kurztitel}`, f.name, `#/werk/${w.id}/figuren`, [...f.aussen, ...f.innen, ...f.beziehungen].join(' ')));
     w.interpretation.forEach((s) => add(`Interpretation · ${w.kurztitel}`, s.titel, `#/werk/${w.id}/interpretation`, s.text));
     w.form.forEach((s) => add(`Form · ${w.kurztitel}`, s.titel, `#/werk/${w.id}/form`, s.text));
     w.zitate.forEach((z) => add(`Zitat · ${w.kurztitel}`, `„${z.text}“`, `#/werk/${w.id}/zitate`, `${z.wer} ${z.stelle} ${z.deutung}`));

@@ -1,5 +1,6 @@
 // Theorie- und Methodenseiten. Schlüssel = Route (#/erzaehltheorie usw.).
 import { abiformen } from './abiformen.js';
+import { figurenSeite } from './figurenanalyse.js';
 
 const w = (id, text) => `<a href="#/werk/${id}">${text}</a>`;
 
@@ -297,6 +298,8 @@ export const seiten = {
       { titel: 'IQB: Gemeinsame Abituraufgabenpools der Länder', url: 'https://www.iqb.hu-berlin.de/abitur/' }
     ]
   },
+
+  figuren: figurenSeite,
 
   abiformen,
 

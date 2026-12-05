@@ -7,6 +7,7 @@ import { seiten } from '../data/theorie.js';
 import { referate, referatGruppen } from '../data/referate.js';
 import { motive } from '../data/motive.js';
 import { handouts } from '../data/handouts.js';
+import { hauptfiguren } from '../data/hauptfiguren.js';
 import { quellen } from '../data/quellen.js';
 
 const errors = [];
@@ -63,6 +64,11 @@ for (const r of referate) {
   if (r.handout) for (const k of Object.keys(r.handout)) if (!['aufbau', 'figuren', 'details', 'epoche', 'zitate'].includes(k)) fail(`referat ${r.id}: unbekanntes Handout-Feld ${k}`);
 }
 Object.keys(handouts).forEach((id) => refIds.has(id) || fail(`handout ohne Referat: ${id}`));
+for (const [id, list] of Object.entries(hauptfiguren)) {
+  if (!werkIds.has(id)) fail(`hauptfiguren: unbekanntes Werk ${id}`);
+  list.forEach((f) => ['name', 'aussen', 'innen', 'beziehungen'].forEach((k) => f[k]?.length || fail(`hauptfiguren ${id}/${f.name}: ${k} fehlt`)));
+}
+werke.forEach((w) => hauptfiguren[w.id] || fail(`werk ${w.id}: keine Hauptfiguren-Analyse`));
 for (const m of motive) m.eintraege.forEach((e) => werkIds.has(e.werk) || fail(`motiv ${m.titel}: unbekanntes Werk ${e.werk}`));
 quellen.forEach((q) => q.url === undefined || q.url.startsWith('http') || fail(`quelle ohne gültige URL: ${q.titel}`));
 

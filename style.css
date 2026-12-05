@@ -407,3 +407,11 @@ details.block > .block__body > :last-child { margin-bottom: 0; }
 .checklist { list-style: none; padding-left: 0; }
 .checklist li { padding-left: 1.6em; position: relative; margin-bottom: 6px; }
 .checklist li::before { content: "☐"; position: absolute; left: 0; color: var(--accent); }
+
+/* Hauptfiguren: äußere und innere Charakterisierung */
+.figure-analysis { margin-bottom: 14px; }
+.figure-analysis h3 { margin: 0 0 4px; }
+.figure-analysis__cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 4px 22px; }
+.figure-analysis__cols h4 { margin: 10px 0 4px; font-size: .95rem; color: var(--ink-soft); }
+.figure-analysis__cols ul { margin: 0; padding-left: 1.1em; font-size: .95rem; }
+.figure-analysis__cols li { margin-bottom: 4px; }

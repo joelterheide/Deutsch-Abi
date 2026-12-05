@@ -13,6 +13,7 @@ GitHub Pages veröffentlicht den Ordner unverändert; Ordner mit `_` am Anfang
 | `data/epochen.js` | Epochen für Zeitstrahl und Epochenseiten (Merkmale, Textformen, Gedichte) |
 | `data/stilmittel.js` | Stilmittel-Glossar; `verwandt` verhindert mehrdeutige Quizfragen |
 | `data/theorie.js` | Theorie- und Methodenseiten (Erzähl-, Dramentheorie, Lyrik, Interpretieren, Abitur Bayern) |
+| `data/figurenanalyse.js`, `data/hauptfiguren.js` | Methodenseite „Figuren analysieren“ und äußere/innere Charakterisierung der Hauptfiguren je Werk (Reiter „Figuren“) |
 | `data/abiformen.js` | Seite „Weitere Abi-Formen“ (Erörterung, materialgestütztes Argumentieren/Informieren, Redeanalyse) mit Übungen |
 | `data/referate.js`, `data/motive.js`, `data/quellen.js` | Referatsthemen, Motivvergleiche, Quellenliste |
 | `data/handouts.js` | geprüfte Inhalte aus den Referats-Handouts (nur Klartext, keine Namen von Schülerinnen und Schülern) |
